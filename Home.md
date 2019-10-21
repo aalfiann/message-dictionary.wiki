@@ -99,4 +99,17 @@ message.reload(function(err) {
   if(err) console.log(err);
 })
 ```
+
 ### message.add(code,message,extend,callback)
+Add new message.  
+- code {string} : ID of your message
+- message {string} : Your message
+- extend {object} : [optional] Add more data into message
+- callback {err, status} : callback error and status
+Example:
+```javascript
+message.add('XX012','This is your message',{user:'john doe'}, function(err, data) {
+  if(err) console.log(err);
+  console.log(data);
+});
+```
