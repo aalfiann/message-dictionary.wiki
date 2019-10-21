@@ -69,14 +69,14 @@ var config = {
 - `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
 ## Method
-- [message.init()](#messageinit) - Load data from file into table (Synchronous)
+- [message.init()](#messageinit) - Load data from file into table `(Synchronous)`
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to table
 - [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
 - [message.update(code,message,extend,callback)](#messageupdatecodemessageextendcallback) - Update message
 - [message.delete(code,callback)](#messagedeletecodecallback) - Delete message
 - [message.drop(callback)](#messagedropcallback) - Drop all message
-- [message.list()](#messagelist) - Get list message (Synchronous)
-- [message.get(code)](#messagegetcode) - Get message by code (Synchronous)
+- [message.list()](#messagelist) - Get list message `(Synchronous)`
+- [message.get(code)](#messagegetcode) - Get message by code `(Synchronous)`
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
