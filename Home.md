@@ -171,11 +171,11 @@ message.get('XX012');
 ```
 
 ## Helper
-- isCallable(fn) - Determine if parameter is callable function
-- getFilename() - Get full path of file message
-- writeStream(file,opt,data,callback) - Write file in stream
-- readStream(file,callback) - Read file in stream
-- promisify(fn) - Make asynchronous process with Promise
+- [isCallable(fn)](#iscallablefn) - Determine if parameter is callable function
+- [getFilename()](#getfilename) - Get full path of file message
+- [writeStream(file,opt,data,callback)](#writestreamfileoptdatacallback) - Write file in stream
+- [readStream(file,callback)](#readstreamfilecallback) - Read file in stream
+- [promisify(fn)](promisifyfn) - Make asynchronous process with Promise
 
 ### isCallable(fn)
 Determine if parameter is callable function or not.
