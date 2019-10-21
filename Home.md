@@ -4,7 +4,7 @@ Welcome to the message-dictionary wiki!
 - [Get Started](#get-started)
 - [Configuration](#configuration)
 - [Method](#method)
-- 
+- [Helper](#helper)
 
 ### Get Started
 ```javascript
@@ -70,13 +70,13 @@ var config = {
 
 ## Method
 - [message.init()](#messageinit) - Load data from file into table (Synchronous)
-- [message.reload(callback)](#messagereloadcallback) - Reload data from file to table (Asynchronous)
+- [message.reload(callback)](#messagereloadcallback) - Reload data from file to table
 - [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
 - [message.update(code,message,extend,callback)](#messageupdatecodemessageextendcallback) - Update message
 - [message.delete(code,callback)](#messagedeletecodecallback) - Delete message
 - [message.drop(callback)](#messagedropcallback) - Drop all message
-- [message.list()](#messagelist) - Get list message
-- [message.get(code)](#messagegetcode) - Get message by code
+- [message.list()](#messagelist) - Get list message (Synchronous)
+- [message.get(code)](#messagegetcode) - Get message by code (Synchronous)
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
@@ -169,3 +169,12 @@ Example:
 ```javascript
 message.get('XX012');
 ```
+
+## Helper
+- isCallable(fn) - Determine if parameter is callable function
+- getFilename() - Get full path of file message
+- writeStream(file,opt,data,callback) - Write file in stream
+- readStream(file,callback) - Read file in stream
+- promisify(fn) - Make asynchronous process with Promise
+
+###
