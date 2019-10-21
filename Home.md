@@ -71,6 +71,7 @@ var config = {
 ## Method
 - [message.init()](#messageinit) - Load data from file into table (Synchronous)
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to table (Asynchronous)
+- [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
@@ -81,3 +82,21 @@ var message = MessageDictionary().init();
 ```
 
 ### message.reload(callback)
+This will reload data from file into virtual table. Actualy reload is already running automatically when the new data is added, updated or deleted. You are able to run this manually to make sure virtual table has been updated.  
+Example:
+```javascript
+var message = MessageDictionary().init();
+
+// you add new message
+message.add('XX01','This is a new message','',function(err, data) {
+  if(err) return console.log(err);
+  console.log(data);
+});
+
+// Actualy the message.list() is already reload automatically
+// To make sure you can call
+message.reload(function(err) {
+  if(err) console.log(err);
+})
+```
+### message.add(code,message,extend,callback)
