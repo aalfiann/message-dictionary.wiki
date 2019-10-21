@@ -74,6 +74,9 @@ var config = {
 - [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
 - [message.update(code,message,extend,callback)](#messageupdatecodemessageextendcallback) - Update message
 - [message.delete(code,callback)](#messagedeletecodecallback) - Delete message
+- [message.drop(callback)](#messagedropcallback) - Drop all message
+- [message.list()](#messagelist) - Get list message
+- [message.get(code)](#messagegetcode) - Get message by code
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
@@ -98,7 +101,7 @@ message.add('XX01','This is a new message','',function(err, data) {
 // Actualy the message.list() is already reload automatically
 // To make sure you can call
 message.reload(function(err) {
-  if(err) console.log(err);
+  if(err) return console.log(err);
 })
 ```
 
@@ -111,7 +114,7 @@ Add new message.
 Example:
 ```javascript
 message.add('XX012','This is your message',{user:'john doe'}, function(err, data) {
-  if(err) console.log(err);
+  if(err) return console.log(err);
   console.log(data);
 });
 ```
@@ -125,7 +128,7 @@ Update message.
 Example:
 ```javascript
 message.update('XX012','This is your updated message',{modified_by:'admin'}, function(err, data) {
-  if(err) console.log(err);
+  if(err) return console.log(err);
   console.log(data);
 });
 ```
@@ -137,7 +140,32 @@ Delete message.
 Example:
 ```javascript
 message.delete('XX012', function(err, data) {
-  if(err) console.log(err);
+  if(err) return console.log(err);
   console.log(data);
 });
+```
+
+### message.drop(callback)
+This will delete all message in current locale and namespace only.  
+- `callback` - [Optional] callback error.  
+Example:
+```javascript
+message.drop(function(err) {
+  if(err) return console.log(err)
+})
+```
+
+### message.list()
+Get list message in current locale and namespace only.  
+Example:
+```javascript
+message.list();
+```
+
+### message.get(code)
+Get message by code
+- `code` - ID of message.  
+Example:
+```javascript
+message.get('XX012');
 ```
