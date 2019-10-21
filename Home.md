@@ -72,6 +72,8 @@ var config = {
 - [message.init()](#messageinit) - Load data from file into table (Synchronous)
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to table (Asynchronous)
 - [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
+- [message.update(code,message,extend,callback)](#messageupdatecodemessageextendcallback) - Update message
+- [message.delete(code,callback)](#messagedeletecodecallback) - Delete message
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
@@ -102,13 +104,39 @@ message.reload(function(err) {
 
 ### message.add(code,message,extend,callback)
 Add new message.  
-- code {string} : ID of your message
-- message {string} : Your message
-- extend {object} : [optional] Add more data into message
-- callback {err, status} : callback error and status
+- `code` {string} : ID of your message.
+- `message` {string} : Your message.
+- `extend` {object} : [optional] Add more data into message.
+- `callback` : callback error and status.  
 Example:
 ```javascript
 message.add('XX012','This is your message',{user:'john doe'}, function(err, data) {
+  if(err) console.log(err);
+  console.log(data);
+});
+```
+
+### message.update(code,message,extend,callback)
+Update message.  
+- `code` {string} : ID of your message.
+- `message` {string} : Your message.
+- `extend` {object} : [optional] Add more data into message.
+- `callback` : callback error and status.  
+Example:
+```javascript
+message.update('XX012','This is your updated message',{modified_by:'admin'}, function(err, data) {
+  if(err) console.log(err);
+  console.log(data);
+});
+```
+
+### message.delete(code,callback)
+Delete message.  
+- `code` {string} : ID of your message.
+- `callback` : callback error and status.  
+Example:
+```javascript
+message.delete('XX012', function(err, data) {
   if(err) console.log(err);
   console.log(data);
 });
