@@ -2,6 +2,7 @@ Welcome to the message-dictionary wiki!
 
 ## Table of Contents
 - [Get Started](#get-started)
+- [Configuration](#configuration)
 - [Method](#method)
 - 
 
@@ -51,6 +52,21 @@ message.drop(function(err) {
   if(err) return console.log(err);
 })
 ```
+
+## Configuration
+Configuration is optional and default is using locale `en`.  
+Example:  
+```javascript
+// Default config
+var config = {
+    locale: 'en',
+    dirPath: './locales',
+    namespace: 'app'
+}
+```
+- `locale` is two letter of country language code. Default is `en`
+- `dirPath` is the location file of message-dictionary. Default is `./locales`
+- `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
 ## Method
 - [message.init()](#messageinit) - Load data from file into table (Synchronous)
