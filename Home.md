@@ -2,7 +2,7 @@ Welcome to the message-dictionary wiki!
 
 ## Table of Contents
 - [Get Started](#get-started)
-- [Method](#)
+- [Method](#method)
 - 
 
 ### Get Started
@@ -51,3 +51,17 @@ message.drop(function(err) {
   if(err) return console.log(err);
 })
 ```
+
+## Method
+- [message.init()](#messageinit) - Load data from file into table (Synchronous)
+- [message.reload(callback)](#messagereloadcallback) - Reload data from file to table (Asynchronous)
+
+### message.init()
+This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
+Example:
+```javascript
+var message = MessageDictionary().init();
+//...
+```
+
+### message.reload(callback)
