@@ -5,6 +5,7 @@ Welcome to the message-dictionary wiki!
 - [Configuration](#configuration)
 - [Method](#method)
 - [Helper](#helper)
+- [Limitation](#limitation)
 
 ### Get Started
 ```javascript
@@ -232,3 +233,6 @@ message.promisify(builder => {return builder}).then(msg => {
   console.log(msg.get('XX012'));
 });
 ```
+
+## Limitation
+This library is using static file to store the data message. Currently not support to be use with any database engine.
