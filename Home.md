@@ -235,4 +235,4 @@ message.promisify(builder => {return builder}).then(msg => {
 ```
 
 ## Limitation
-This library is using static file to store the data message. Currently not support to be use with any database engine.
+- This library is using static file to store the data message. Currently not support to be use with any database engine.
