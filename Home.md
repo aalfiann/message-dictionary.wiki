@@ -177,4 +177,58 @@ message.get('XX012');
 - readStream(file,callback) - Read file in stream
 - promisify(fn) - Make asynchronous process with Promise
 
-###
+### isCallable(fn)
+Determine if parameter is callable function or not.
+- `fn` : function  
+Example:
+```javascript
+message.isCallable(callback)
+// return boolean
+```
+
+### getFilename()
+Get full path of file message.  
+Example:
+```javascript
+message.getFilename();
+
+// default will return
+// /home/your/path/to/app/locales/app/en.js
+```
+
+### writeStream(file,opt,data,callback)
+Write file in stream way.
+- `file` {string} : File path.
+- `opt` {object} : Flag write stream. Default is `{ flag:'w' }`.
+- `data` {string} : Content to be write in file.
+- `callback` : callback (error, status)  
+Example:
+```javascript
+message.writeSream('./file/to/the/path.js',{flag:'w'},'your content', function(err, data) {
+  if(err) return console.log(err);
+  console.log(data);
+});
+```
+
+### readStream(file,callback)
+Read file in stream way.
+- `file` {string} : File path.
+- `callback` : callback (error, content)  
+Example:
+```javascript
+message.readSream('./file/to/the/path.js', function(err, content) {
+  if(err) return console.log(err);
+  console.log(content);
+});
+```
+
+### promisify(fn)
+Make asynchoronous process with promise.
+- `fn` : Function  
+Example:  
+```javascript
+message.promisify(builder => {return builder}).then(msg => {
+  msg.init();
+  console.log(msg.get('XX012'));
+});
+```
