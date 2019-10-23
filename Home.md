@@ -20,7 +20,11 @@ var config = {
     namespace: 'app'
 }
 
+// Load Synchronous
 message.init(config).load();
+
+// Load Asynchronous
+message.init(config).reload();
 
 // Get list
 message.list();
@@ -91,6 +95,7 @@ var config = {
 
 ### message.init(config)
 This will load data from file into virtual table.  
+
 Example:
 ```javascript
 var config = {
@@ -107,11 +112,12 @@ This will load data from file into memory / virtual table. This is work as synch
 Example:
 ```javascript
 message.init(config).load();
-//...
 ```
 
 ### message.reload(callback)
 This will reload data from file into virtual table. Actualy reload is already running automatically when the new data is added, updated or deleted. You are able to run this manually to make sure virtual table has been updated.  
+- `callback(error)` : callback just return an info error. This is `optional`.  
+
 Example:
 ```javascript
 // you add new message
@@ -133,7 +139,8 @@ Add new message.
 - `locale` {string} : Two letters of language code.
 - `message` {string} : Your message.
 - `extend` {object} : [optional] Add more data into message.
-- `callback` : callback error and status.  
+- `callback(error, data)` : callback error and data status.  
+
 Example:
 ```javascript
 message.addMessage('XX012','en','This is your message',{user:'john doe'}, function(err, data) {
@@ -148,7 +155,8 @@ Update message.
 - `locale` {string} : Two letters of language code.
 - `message` {string} : Your message.
 - `extend` {object} : [optional] Add more data into message.
-- `callback` : callback error and status.  
+- `callback(error, data)` : callback error and data status.  
+
 Example:
 ```javascript
 message.update('XX012','en','This is your updated message',{modified_by:'admin'}, function(err, data) {
@@ -161,7 +169,8 @@ message.update('XX012','en','This is your updated message',{modified_by:'admin'}
 Delete message only the specified locale.  
 - `code` {string} : ID of your message.
 - `locale` {string} : Two letters of language code.
-- `callback` : callback error and status.  
+- `callback(error, data)` : callback error and data status.  
+
 Example:
 ```javascript
 message.deleteMessageLocale('XX012','en', function(err, data) {
@@ -173,7 +182,8 @@ message.deleteMessageLocale('XX012','en', function(err, data) {
 ### message.deleteMessage(code,callback)
 Delete message.  
 - `code` {string} : ID of your message.
-- `callback` : callback error and status.  
+- `callback(error, data)` : callback error and data status.  
+
 Example:
 ```javascript
 message.deleteMessage('XX012', function(err, data) {
@@ -184,7 +194,8 @@ message.deleteMessage('XX012', function(err, data) {
 
 ### message.drop(callback)
 This will delete all message in current namespace only.  
-- `callback` - [Optional] callback error.  
+- `callback(error)` : callback return an info error only. This is `optional`.  
+
 Example:
 ```javascript
 message.drop(function(err) {
@@ -201,7 +212,8 @@ message.list();
 
 ### message.getAll(code)
 Get all message by code
-- `code` - ID of message.    
+- `code` - ID of message.  
+
 Example:
 ```javascript
 message.getAll('XX012');
@@ -211,6 +223,7 @@ message.getAll('XX012');
 Get message by code
 - `code` - ID of message.
 - `locale` {string} : Two letters of language code.  
+
 Example:
 ```javascript
 message.get('XX012','en');
@@ -226,6 +239,7 @@ This private method is not trully private, you still able to use this outside cl
 ### _isCallable(fn)
 Determine if parameter is callable function or not.
 - `fn` : function  
+
 Example:
 ```javascript
 message._isCallable(callback)
@@ -237,7 +251,8 @@ Write file in stream way.
 - `file` {string} : File path.
 - `opt` {object} : Flag write stream. Default is `{ flag:'w' }`.
 - `data` {string} : Content to be write in file.
-- `callback` : callback (error, status)  
+- `callback(error, data)` : callback error and data status.  
+
 Example:
 ```javascript
 message._writeStream('./file/to/the/path.js',{flag:'w'},'your content', function(err, data) {
@@ -249,7 +264,8 @@ message._writeStream('./file/to/the/path.js',{flag:'w'},'your content', function
 ### _readStream(file,callback)
 Read file in stream way.
 - `file` {string} : File path.
-- `callback` : callback (error, content)  
+- `callback(error, content)` : callback error and data content.  
+
 Example:
 ```javascript
 message._readStream('./file/to/the/path.js', function(err, content) {
