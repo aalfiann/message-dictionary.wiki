@@ -216,9 +216,10 @@ message.get('XX012','en');
 
 ## Private Method
 This private method is not trully private, you still able to use this outside class.
-- [_isCallable(fn)](#_iscallablefn) - Determine if parameter is callable function
-- [_writeStream(file,opt,data,callback)](#_writestreamfileoptdatacallback) - Write file in stream
-- [_readStream(file,callback)](#_readstreamfilecallback) - Read file in stream
+- [_isCallable(fn)](#_iscallablefn) - Determine if parameter is callable function.
+- [_writeStream(file,opt,data,callback)](#_writestreamfileoptdatacallback) - Write file in stream.
+- [_readStream(file,callback)](#_readstreamfilecallback) - Read file in stream.
+- [_setTable(data)](#_settabledata) - Replace current virtual table directly.
 
 ### _isCallable(fn)
 Determine if parameter is callable function or not.
@@ -255,6 +256,20 @@ message._readStream('./file/to/the/path.js', function(err, content) {
 });
 ```
 
+### _setTable(data)
+Replace current virtual table directly.  
+Example:
+```javascript
+message._setTable([
+  code: 'XXX',
+  message: {
+    en: 'Your new message.'
+  }
+]);
+```
+Note:  
+- Please use this in development mode.
+
 ## Helper
 - [getFilename()](#getfilename) - Get full path of file message
 - [getDirPath()](#getdirpath) - Get current directory path of file message
@@ -267,7 +282,7 @@ Example:
 message.getFilename();
 
 // default will return
-// /home/your/path/to/app/locales/app/en.js
+// /home/your/path/to/app/locales/app.js
 ```
 
 ### getDirPath()
@@ -292,4 +307,4 @@ message.getNamespace();
 
 
 ## Limitation
-- This library is using static file to store the data message. Currently not support to be use with any database engine.
+- This library is work like singleton, so be wisely to use this.
