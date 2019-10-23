@@ -4,8 +4,8 @@ Welcome to the message-dictionary wiki!
 - [Get Started](#get-started)
 - [Configuration](#configuration)
 - [Method](#method)
+- [Private Method](#private-method)
 - [Helper](#helper)
-- [Private Method](#privatemethod)
 - [Limitation](#limitation)
 
 ### Get Started
@@ -214,20 +214,8 @@ Example:
 message.get('XX012','en');
 ```
 
-## Helper
-- [getFilename()](#getfilename) - Get full path of file message
-
-### getFilename()
-Get full path of file message.  
-Example:
-```javascript
-message.getFilename();
-
-// default will return
-// /home/your/path/to/app/locales/app/en.js
-```
-
 ## Private Method
+This private method is not trully private, you still able to use this outside class.
 - [_isCallable(fn)](#_iscallablefn) - Determine if parameter is callable function
 - [_writeStream(file,opt,data,callback)](#_writestreamfileoptdatacallback) - Write file in stream
 - [_readStream(file,callback)](#_readstreamfilecallback) - Read file in stream
@@ -265,6 +253,41 @@ message._readStream('./file/to/the/path.js', function(err, content) {
   if(err) return console.log(err);
   console.log(content);
 });
+```
+
+## Helper
+- [getFilename()](#getfilename) - Get full path of file message
+- [getDirPath()](#getdirpath) - Get current directory path of file message
+- [getNamespace()](#getnamespace) - Get namespace of message
+
+### getFilename()
+Get full path of file message.  
+Example:
+```javascript
+message.getFilename();
+
+// default will return
+// /home/your/path/to/app/locales/app/en.js
+```
+
+### getDirPath()
+Get current directory path of file message.  
+Example:
+```javascript
+message.getDirPath();
+
+// return
+// /home/your/path/to/app/locales
+```
+
+### getNamespace()
+Get namespace of message.  
+Example:
+```javascript
+message.getNamespace();
+
+// default will return
+// "app"
 ```
 
 
