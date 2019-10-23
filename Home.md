@@ -238,12 +238,13 @@ This private method is not trully private, you still able to use this outside cl
 
 ### _isCallable(fn)
 Determine if parameter is callable function or not.
-- `fn` : function  
+- `fn` : function callback  
 
 Example:
 ```javascript
-message._isCallable(callback)
+message._isCallable(fn)
 // return boolean
+// true or false
 ```
 
 ### _writeStream(file,opt,data,callback)
@@ -325,4 +326,4 @@ message.getNamespace();
 
 
 ## Limitation
-- This library is work like singleton, so be wisely to use this.
+- This library is work as singleton, so be wisely to use this.
