@@ -74,14 +74,17 @@ var config = {
 - `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
 ## Method
-- [message.init()](#messageinit) - Load data from file into table `(Synchronous)`
-- [message.reload(callback)](#messagereloadcallback) - Reload data from file to table
-- [message.add(code,message,extend,callback)](#messageaddcodemessageextendcallback) - Add new message
-- [message.update(code,message,extend,callback)](#messageupdatecodemessageextendcallback) - Update message
-- [message.delete(code,callback)](#messagedeletecodecallback) - Delete message
+- [message.init(config)](#messageinit) - Set configuration
+- [message.load()](#messageload) - Load data from file into memory `(Synchronous)`
+- [message.reload(callback)](#messagereloadcallback) - Reload data from file to memory
+- [message.addMessage(code,message,extend,callback)](#messageaddmessagecodemessageextendcallback) - Add new message
+- [message.updateMessage(code,message,extend,callback)](#messageupdatemessagecodemessageextendcallback) - Update message
+- [message.deleteMessage(code,callback)](#messagedeletemessagecodecallback) - Delete message
+- [message.deleteMessageLocale(code,callback)](#messagedeletemessagelocalecodecallback) - Delete message locale (only delete the specified locale)
 - [message.drop(callback)](#messagedropcallback) - Drop all message
 - [message.list()](#messagelist) - Get list message `(Synchronous)`
-- [message.get(code)](#messagegetcode) - Get message by code `(Synchronous)`
+- [message.get(code,locale)](#messagegetcodelocale) - Get message by code and locale `(Synchronous)`
+- [message.getAll(code)](#messagegetallcode) - Get message by code `(Synchronous)`
 
 ### message.init()
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
