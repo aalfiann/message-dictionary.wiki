@@ -116,7 +116,7 @@ message.init(config).load();
 
 ### message.reload(callback)
 This will reload data from file into virtual table. Actualy reload is already running automatically when the new data is added, updated or deleted. You are able to run this manually to make sure virtual table has been updated.  
-- `callback(error)` : callback just return an info error. This is `optional`.  
+- `callback(error, data)` : callback error and data status. This is `optional`.  
 
 Example:
 ```javascript
