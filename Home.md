@@ -74,23 +74,36 @@ var config = {
 - `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
 ## Method
-- [message.init(config)](#messageinit) - Set configuration
+- [message.init(config)](#messageinitconfig) - Set configuration
 - [message.load()](#messageload) - Load data from file into memory `(Synchronous)`
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to memory
 - [message.addMessage(code,message,extend,callback)](#messageaddmessagecodemessageextendcallback) - Add new message
 - [message.updateMessage(code,message,extend,callback)](#messageupdatemessagecodemessageextendcallback) - Update message
+- [message.deleteMessageLocale(code,locale,callback)](#messagedeletemessagelocalecodelocalecallback) - Delete message locale (only delete the specified locale)
 - [message.deleteMessage(code,callback)](#messagedeletemessagecodecallback) - Delete message
-- [message.deleteMessageLocale(code,callback)](#messagedeletemessagelocalecodecallback) - Delete message locale (only delete the specified locale)
 - [message.drop(callback)](#messagedropcallback) - Drop all message
 - [message.list()](#messagelist) - Get list message `(Synchronous)`
 - [message.get(code,locale)](#messagegetcodelocale) - Get message by code and locale `(Synchronous)`
 - [message.getAll(code)](#messagegetallcode) - Get message by code `(Synchronous)`
 
-### message.init()
+### message.init(config)
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
 Example:
 ```javascript
-var message = MessageDictionary().init();
+var config = {
+  dirPath: require('path').join('./locales'),
+  namespace: 'app'
+};
+
+message.init(config);
+//...
+```
+
+### message.load()
+This will load data from file into memory / virtual table. This is work as synchronous.  
+Example:
+```javascript
+message.init(config).load();
 //...
 ```
 
@@ -113,41 +126,56 @@ message.reload(function(err) {
 })
 ```
 
-### message.add(code,message,extend,callback)
+### message.addMessage(code,locale,message,extend,callback)
 Add new message.  
 - `code` {string} : ID of your message.
+- `locale` {string} : Two letters of language code.
 - `message` {string} : Your message.
 - `extend` {object} : [optional] Add more data into message.
 - `callback` : callback error and status.  
 Example:
 ```javascript
-message.add('XX012','This is your message',{user:'john doe'}, function(err, data) {
+message.addMessage('XX012','en','This is your message',{user:'john doe'}, function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
 ```
 
-### message.update(code,message,extend,callback)
+### message.updateMessage(code,locale,message,extend,callback)
 Update message.  
 - `code` {string} : ID of your message.
+- `locale` {string} : Two letters of language code.
 - `message` {string} : Your message.
 - `extend` {object} : [optional] Add more data into message.
 - `callback` : callback error and status.  
 Example:
 ```javascript
-message.update('XX012','This is your updated message',{modified_by:'admin'}, function(err, data) {
+message.update('XX012','en','This is your updated message',{modified_by:'admin'}, function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
 ```
 
-### message.delete(code,callback)
+### message.deleteMessageLocale(code,locale,callback)
+Delete message only the specified locale.  
+- `code` {string} : ID of your message.
+- `locale` {string} : Two letters of language code.
+- `callback` : callback error and status.  
+Example:
+```javascript
+message.deleteMessageLocale('XX012','en', function(err, data) {
+  if(err) return console.log(err);
+  console.log(data);
+});
+```
+
+### message.deleteMessage(code,callback)
 Delete message.  
 - `code` {string} : ID of your message.
 - `callback` : callback error and status.  
 Example:
 ```javascript
-message.delete('XX012', function(err, data) {
+message.deleteMessage('XX012', function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
