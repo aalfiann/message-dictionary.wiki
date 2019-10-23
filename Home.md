@@ -24,6 +24,9 @@ message.list();
 
 // Get message
 message.get('CODE','LOCALE');
+
+// Get message all language
+message.getAll('CODE');
 ```
 
 If this is your first time of using message-dictionary, then you have to create message data first
