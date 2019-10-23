@@ -128,8 +128,9 @@ message.addMessage('XX01','en','This is a new message','',function(err, data) {
 
 // Actualy the message.list() is already reload automatically
 // To make sure you can call
-message.reload(function(err) {
+message.reload(function(err, data) {
   if(err) return console.log(err);
+  console.log(data);
 })
 ```
 
