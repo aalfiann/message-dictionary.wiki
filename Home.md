@@ -9,41 +9,45 @@ Welcome to the message-dictionary wiki!
 
 ### Get Started
 ```javascript
-const MessageDictionary = require('message-dictionary');
+const message = require('message-dictionary');
 
-var message = new MessageDictionary().init();
-
-// or with config
+// set configuration
 var config = {
-    locale: 'en',
-    dirPath: './locales',
+    dirPath: require('path').join('./locales'),
     namespace: 'app'
 }
-var message = new MessageDictionary(config).init();
+
+message.init(config).load();
 
 // Get list
 message.list();
 
 // Get message
-message.get('CODE');
+message.get('CODE','LOCALE');
 ```
 
 If this is your first time of using message-dictionary, then you have to create message data first
 ```javascript
 // Add message
-message.add('XX01','This is a new message','',function(err, data) {
+message.addMessage('XX01','en','This is a new message','',function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
 
 // Update message
-message.update('XX01','This is a updated message','',function(err, data) {
+message.updateMessage('XX01','en','This is a updated message','',function(err, data) {
+  if(err) return console.log(err);
+  console.log(data);
+});
+
+// Delete message locale (only delete the specified locale)
+message.deleteMessageLocale('XX01','en',function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
 
 // Delete message
-message.delete('XX01',function(err, data) {
+message.deleteMessage('XX01',function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
@@ -55,18 +59,15 @@ message.drop(function(err) {
 ```
 
 ## Configuration
-Configuration is optional and default is using locale `en`.  
 Example:  
 ```javascript
 // Default config
 var config = {
-    locale: 'en',
-    dirPath: './locales',
+    dirPath: '',
     namespace: 'app'
 }
 ```
-- `locale` is two letter of country language code. Default is `en`
-- `dirPath` is the location file of message-dictionary. Default is `./locales`
+- `dirPath` is the location file of message-dictionary. This is `required`.
 - `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
 ## Method
