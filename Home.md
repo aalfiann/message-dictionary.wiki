@@ -5,7 +5,7 @@ This documentation is for new version `2.x.x` and has no backwards compatible wi
 ## Table of Contents
 - [Get Started](#get-started)
 - [Configuration](#configuration)
-- [Method](#method)
+- [Main Method](#main-method)
 - [Private Method](#private-method)
 - [Helper](#helper)
 - [Limitation](#limitation)
@@ -80,7 +80,7 @@ var config = {
 - `dirPath` is the location file of message-dictionary. This is `required`.
 - `namespace` is like a category or scope message to be used in your application. Default is `app`.
 
-## Method
+## Main Method
 - [message.init(config)](#messageinitconfig) - Set configuration
 - [message.load()](#messageload) - Load data from file into memory `(Synchronous)`
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to memory
