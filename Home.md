@@ -1,7 +1,6 @@
 Welcome to the message-dictionary wiki!
 
-This documentation is for new version `2.x.x` and has no backwards compatible with `1.x.x`.  
-We are not longer maintain for version `1.0.0`.
+This documentation is for new version `2.x.x` and has no backwards compatible with `1.x.x` because we are not longer to maintain version `1.x.x` anymore.
 
 ## Table of Contents
 - [Get Started](#get-started)
