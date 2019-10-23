@@ -78,8 +78,8 @@ var config = {
 - [message.init(config)](#messageinitconfig) - Set configuration
 - [message.load()](#messageload) - Load data from file into memory `(Synchronous)`
 - [message.reload(callback)](#messagereloadcallback) - Reload data from file to memory
-- [message.addMessage(code,message,extend,callback)](#messageaddmessagecodemessageextendcallback) - Add new message
-- [message.updateMessage(code,message,extend,callback)](#messageupdatemessagecodemessageextendcallback) - Update message
+- [message.addMessage(code,locale,message,extend,callback)](#messageaddmessagecodelocalemessageextendcallback) - Add new message
+- [message.updateMessage(code,locale,message,extend,callback)](#messageupdatemessagecodelocalemessageextendcallback) - Update message
 - [message.deleteMessageLocale(code,locale,callback)](#messagedeletemessagelocalecodelocalecallback) - Delete message locale (only delete the specified locale)
 - [message.deleteMessage(code,callback)](#messagedeletemessagecodecallback) - Delete message
 - [message.drop(callback)](#messagedropcallback) - Drop all message
@@ -88,7 +88,7 @@ var config = {
 - [message.get(code,locale)](#messagegetcodelocale) - Get message by code and locale `(Synchronous)`
 
 ### message.init(config)
-This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
+This will load data from file into virtual table.  
 Example:
 ```javascript
 var config = {
