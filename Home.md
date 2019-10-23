@@ -83,8 +83,8 @@ var config = {
 - [message.deleteMessage(code,callback)](#messagedeletemessagecodecallback) - Delete message
 - [message.drop(callback)](#messagedropcallback) - Drop all message
 - [message.list()](#messagelist) - Get list message `(Synchronous)`
-- [message.get(code,locale)](#messagegetcodelocale) - Get message by code and locale `(Synchronous)`
 - [message.getAll(code)](#messagegetallcode) - Get message by code `(Synchronous)`
+- [message.get(code,locale)](#messagegetcodelocale) - Get message by code and locale `(Synchronous)`
 
 ### message.init(config)
 This will load data from file into virtual table. This is work as synchronous, so if you have only one language, it's better just call this once on top of your script.  
@@ -114,7 +114,7 @@ Example:
 var message = MessageDictionary().init();
 
 // you add new message
-message.add('XX01','This is a new message','',function(err, data) {
+message.addMessage('XX01','en','This is a new message','',function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
@@ -182,7 +182,7 @@ message.deleteMessage('XX012', function(err, data) {
 ```
 
 ### message.drop(callback)
-This will delete all message in current locale and namespace only.  
+This will delete all message in current namespace only.  
 - `callback` - [Optional] callback error.  
 Example:
 ```javascript
@@ -192,18 +192,27 @@ message.drop(function(err) {
 ```
 
 ### message.list()
-Get list message in current locale and namespace only.  
+Get list message in current namespace only.  
 Example:
 ```javascript
 message.list();
 ```
 
-### message.get(code)
-Get message by code
-- `code` - ID of message.  
+### message.getAll(code)
+Get all message by code
+- `code` - ID of message.    
 Example:
 ```javascript
-message.get('XX012');
+message.getAll('XX012');
+```
+
+### message.get(code,locale)
+Get message by code
+- `code` - ID of message.
+- `locale` {string} : Two letters of language code.  
+Example:
+```javascript
+message.get('XX012','en');
 ```
 
 ## Helper
