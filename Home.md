@@ -5,6 +5,7 @@ Welcome to the message-dictionary wiki!
 - [Configuration](#configuration)
 - [Method](#method)
 - [Helper](#helper)
+- [Private Method](#privatemethod)
 - [Limitation](#limitation)
 
 ### Get Started
@@ -111,8 +112,6 @@ message.init(config).load();
 This will reload data from file into virtual table. Actualy reload is already running automatically when the new data is added, updated or deleted. You are able to run this manually to make sure virtual table has been updated.  
 Example:
 ```javascript
-var message = MessageDictionary().init();
-
 // you add new message
 message.addMessage('XX01','en','This is a new message','',function(err, data) {
   if(err) return console.log(err);
@@ -216,20 +215,7 @@ message.get('XX012','en');
 ```
 
 ## Helper
-- [isCallable(fn)](#iscallablefn) - Determine if parameter is callable function
 - [getFilename()](#getfilename) - Get full path of file message
-- [writeStream(file,opt,data,callback)](#writestreamfileoptdatacallback) - Write file in stream
-- [readStream(file,callback)](#readstreamfilecallback) - Read file in stream
-- [promisify(fn)](#promisifyfn) - Make asynchronous process with Promise
-
-### isCallable(fn)
-Determine if parameter is callable function or not.
-- `fn` : function  
-Example:
-```javascript
-message.isCallable(callback)
-// return boolean
-```
 
 ### getFilename()
 Get full path of file message.  
@@ -241,7 +227,21 @@ message.getFilename();
 // /home/your/path/to/app/locales/app/en.js
 ```
 
-### writeStream(file,opt,data,callback)
+## Private Method
+- [_isCallable(fn)](#_iscallablefn) - Determine if parameter is callable function
+- [_writeStream(file,opt,data,callback)](#_writestreamfileoptdatacallback) - Write file in stream
+- [_readStream(file,callback)](#_readstreamfilecallback) - Read file in stream
+
+### _isCallable(fn)
+Determine if parameter is callable function or not.
+- `fn` : function  
+Example:
+```javascript
+message._isCallable(callback)
+// return boolean
+```
+
+### _writeStream(file,opt,data,callback)
 Write file in stream way.
 - `file` {string} : File path.
 - `opt` {object} : Flag write stream. Default is `{ flag:'w' }`.
@@ -249,34 +249,24 @@ Write file in stream way.
 - `callback` : callback (error, status)  
 Example:
 ```javascript
-message.writeSream('./file/to/the/path.js',{flag:'w'},'your content', function(err, data) {
+message._writeStream('./file/to/the/path.js',{flag:'w'},'your content', function(err, data) {
   if(err) return console.log(err);
   console.log(data);
 });
 ```
 
-### readStream(file,callback)
+### _readStream(file,callback)
 Read file in stream way.
 - `file` {string} : File path.
 - `callback` : callback (error, content)  
 Example:
 ```javascript
-message.readSream('./file/to/the/path.js', function(err, content) {
+message._readStream('./file/to/the/path.js', function(err, content) {
   if(err) return console.log(err);
   console.log(content);
 });
 ```
 
-### promisify(fn)
-Make asynchoronous process with promise.
-- `fn` : Function  
-Example:  
-```javascript
-message.promisify(builder => {return builder}).then(msg => {
-  msg.init();
-  console.log(msg.get('XX012'));
-});
-```
 
 ## Limitation
 - This library is using static file to store the data message. Currently not support to be use with any database engine.
