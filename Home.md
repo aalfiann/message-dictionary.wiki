@@ -276,13 +276,17 @@ message._readStream('./file/to/the/path.js', function(err, content) {
 ```
 
 ### _setTable(data)
-Replace current virtual table directly.  
+Replace current virtual table directly.
+- data {array} : Data is an array which is contains object.  
+
 Example:
 ```javascript
 message._setTable([
-  code: 'XXX',
-  message: {
-    en: 'Your new message.'
+  {
+    code: 'XXX',
+    message: {
+      en: 'Your new message.'
+    }
   }
 ]);
 ```
